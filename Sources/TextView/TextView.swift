@@ -42,7 +42,9 @@ public struct TextView: View {
 		private let textHorizontalPadding: CGFloat
 		private let textVerticalPadding: CGFloat
 		private let font: UIFont
-		private let textColor: UIColor
+        private let textColor: UIColor
+        private let lineSpacing: CGFloat
+        private let tintColor: UIColor
 		private let backgroundColor: UIColor
 		private let returnType: UIReturnKeyType
 		private let contentType: ContentType?
@@ -64,7 +66,9 @@ public struct TextView: View {
 			textHorizontalPadding: CGFloat,
 			textVerticalPadding: CGFloat,
 			font: UIFont,
-			textColor: UIColor,
+            textColor: UIColor,
+            lineSpacing: CGFloat,
+            tintColor: UIColor,
 			backgroundColor: UIColor,
 			returnType: UIReturnKeyType,
 			contentType: ContentType?,
@@ -86,7 +90,9 @@ public struct TextView: View {
 			self.textHorizontalPadding = textHorizontalPadding
 			self.textVerticalPadding = textVerticalPadding
 			self.font = font
-			self.textColor = textColor
+            self.textColor = textColor
+            self.lineSpacing = lineSpacing
+            self.tintColor = tintColor
 			self.backgroundColor = backgroundColor
 			self.returnType = returnType
 			self.contentType = contentType
@@ -117,7 +123,19 @@ public struct TextView: View {
 				let textViewWasEmpty = textView.text.isEmpty
 				let oldSelectedRange = textView.selectedTextRange
 				
-				textView.text = text
+                let paragraphStyle = NSMutableParagraphStyle()
+                paragraphStyle.lineSpacing = self.lineSpacing
+        
+                let attributes: [NSAttributedString.Key: Any] = [
+                    .paragraphStyle: paragraphStyle,
+                    .font: self.font,
+                    .foregroundColor: self.textColor
+                ]
+                let attributedString = NSAttributedString(
+                    string: text,
+                    attributes: attributes
+                )
+                textView.attributedText = attributedString
 				textView.selectedTextRange = textViewWasEmpty
 					? textView.textRange(
 						from: textView.endOfDocument,
@@ -130,6 +148,7 @@ public struct TextView: View {
 			textView.font = font
 			textView.textColor = textColor
 			textView.backgroundColor = backgroundColor
+            textView.tintColor = tintColor
 			textView.returnKeyType = returnType
 			textView.textContentType = contentType
 			textView.autocorrectionType = autocorrection
@@ -175,7 +194,9 @@ public struct TextView: View {
 	private let placeholderHorizontalPadding: CGFloat
 	private let placeholderVerticalPadding: CGFloat
 	private let font: UIFont
-	private let textColor: UIColor
+    private let textColor: UIColor
+    private let lineSpacing: CGFloat
+    private let tintColor: UIColor
 	private let placeholderColor: Color
 	private let backgroundColor: UIColor
 	private let returnType: UIReturnKeyType
@@ -202,7 +223,9 @@ public struct TextView: View {
 		placeholderHorizontalPadding: CGFloat = 4.5,
 		placeholderVerticalPadding: CGFloat = 7,
 		font: UIFont = Self.defaultFont,
-		textColor: UIColor = .label,
+        textColor: UIColor = .label,
+        lineSpacing: CGFloat = 0,
+        tintColor: UIColor = .black,
 		placeholderColor: Color = .init(.placeholderText),
 		backgroundColor: UIColor = .clear,
 		returnType: UIReturnKeyType = .default,
@@ -229,7 +252,9 @@ public struct TextView: View {
 		self.placeholderHorizontalPadding = placeholderHorizontalPadding
 		self.placeholderVerticalPadding = placeholderVerticalPadding
 		self.font = font
-		self.textColor = textColor
+        self.textColor = textColor
+        self.lineSpacing = lineSpacing
+        self.tintColor = tintColor
 		self.placeholderColor = placeholderColor
 		self.backgroundColor = backgroundColor
 		self.returnType = returnType
@@ -258,7 +283,9 @@ public struct TextView: View {
 			textHorizontalPadding: textHorizontalPadding,
 			textVerticalPadding: textVerticalPadding,
 			font: font,
-			textColor: textColor,
+            textColor: textColor,
+            lineSpacing: lineSpacing,
+            tintColor: tintColor,
 			backgroundColor: backgroundColor,
 			returnType: returnType,
 			contentType: contentType,
